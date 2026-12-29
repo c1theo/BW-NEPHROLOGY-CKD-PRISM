@@ -1,0 +1,37 @@
+{
+  "title": "BW-NEPHROLOGY-CKD-PRISM: Multi-Cohort Clinical Nephrology, 5-Stage KDIGO Severity, Maternal-Renal Safety, Mondrian Conformal Triage, and Three Forensic Leakage Audits (Official UCI #336, #857 & #863)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "creators": [
+    {
+      "name": "Coleman, Theo",
+      "affiliation": "BespokeWorks AI Ltd"
+    }
+  ],
+  "description": "Zero-leakage multi-cohort clinical nephrology and maternal-renal safety benchmark across all 1,614 official records in UCI #336 (Chronic Kidney Disease, 400 pts), UCI #857 (CKD Risk & 5-Stage KDIGO Severity, 200 pts), and UCI #863 (Maternal Health Risk, 1,014 visits / 416 unique profiles). Exposes three severe benchmark leakage hazards: (1) 5.24x missingness disparity in UCI #336 yielding 0.8695 AUROC from missingness flags alone (0 labs); (2) Excel-date corruptions and direct grf/eGFR target leakage in UCI #857; and (3) +14.69 pp Accuracy / +16.24 pp Macro-F1 naive row-CV duplicate-profile leakage across 59.0% repeated profiles in UCI #863. Achieves #1/9 Proper Log-Loss on strict Assay-Only UCI #336 (0.0210, sweeping 8/8 rivals p <= 7.46e-13), #1/9 Proper Log-Loss on zero-eGFR 5-Stage KDIGO (0.7794, beating all 5 standalone families p <= 0.0107, 0.9010 MAUC, 97.1% Stage-5 recall), +16.58 pp Macro-F1 vs MEOWS (p=4.52e-30) on strict profile-disjoint UCI #863, and valid 90%/95% Mondrian Conformal coverage (0.0% empty) across all 3 cohorts. Research prototype only; not a medical device.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "clinical nephrology AI",
+    "chronic kidney disease",
+    "KDIGO severity staging",
+    "maternal health risk",
+    "Mondrian conformal prediction",
+    "missingness shortcut audit",
+    "duplicate-profile leakage",
+    "reproducible medical AI"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://bespokeworks.ai",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/c1theo/BW-NEPHROLOGY-CKD-PRISM",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}

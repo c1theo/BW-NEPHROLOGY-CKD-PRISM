@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or preprint, please cite it as below."
+title: "BW-NEPHROLOGY-CKD-PRISM: Multi-Cohort Clinical Nephrology, 5-Stage KDIGO Severity, Maternal-Renal Safety, Mondrian Conformal Triage, and Three Forensic Leakage Audits"
+type: software
+authors:
+  - family-names: Coleman
+    given-names: Theo
+    affiliation: BespokeWorks AI Ltd
+date-released: 2026-12-29
+url: "https://github.com/c1theo/BW-NEPHROLOGY-CKD-PRISM"
+repository-code: "https://github.com/c1theo/BW-NEPHROLOGY-CKD-PRISM"
+license: MIT
+keywords:
+  - clinical nephrology AI
+  - chronic kidney disease
+  - KDIGO severity staging
+  - maternal health risk
+  - Mondrian conformal prediction
+  - leakage audit

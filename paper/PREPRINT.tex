@@ -1,0 +1,41 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\title{\textbf{BW-NEPHROLOGY-CKD-PRISM: Multi-Cohort Clinical Nephrology, 5-Stage KDIGO Severity, Maternal-Renal Safety, Mondrian Conformal Triage, and Three Forensic Leakage Audits (Official UCI \#336, \#857 \& \#863)}}
+\author{Theo Coleman \\ BespokeWorks AI Ltd (\url{https://bespokeworks.ai})}
+\date{2026-12-29 (CC-BY-4.0 Research Preprint \#263)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present \textbf{BW-NEPHROLOGY-CKD-PRISM}, a strictly zero-leakage, patient-local five-family clinical nephrology and maternal-renal safety architecture evaluated across all three official verbatim UCI cohorts (1,614 clinical records): UCI \#336 Chronic Kidney Disease (400 patients), UCI \#857 CKD Risk Factor \& 5-Stage KDIGO Severity (200 patients; Excel-date corruptions 1-Jan/2-Feb/3-Mar/20-Dec programmatically repaired; target/eGFR columns class/affected/stage/grf strictly stripped), and UCI \#863 Maternal Health Risk (1,014 visits across 416 unique vital-sign profiles; zero TabPFN weights; \$0.00 cloud spend; exact 0.000000e+00 live +1e9 corruption drift; 0.000e+00 independent replay drift). Fusing patient-local renal-hematologic and maternal hemodynamic indices across LogReg, LightGBM, CatBoost, XGBoost, and RTX 4060 Renal-ResMLP via nested inner-fold NLL logit simplex stacking, BW-NEPHRO-PRISM delivers: (1) on UCI \#336, Track N2 exposes a 5.24x missingness disparity yielding 0.8695 AUROC from missingness flags alone (0 labs) and 1.0000 for native-missing LGB, while under strict Track N1 Assay-Only inside-fold imputation (0 missingness flags) BW-NEPHRO-PRISM ranks \#1/9 Proper Log-Loss (0.0210, sweeping all 8/8 rivals $p \le 7.46 \times 10^{-13}$) at 0.9997 AUROC / 99.00\% Acc (disclosing CatBoost 99.75\% Acc edge) with 99.0\% Mondrian coverage (0.0\% empty); (2) on UCI \#857 Track K2 5-Stage KDIGO Severity (zero grf/eGFR inputs), BW-NEPHRO-PRISM ranks \#1/9 Proper Log-Loss (0.7794, beating all 5 standalone families $p \le 0.0107$ and EqualAvg $p = 0.0029$) at 0.9010 Macro-AUROC / 97.1\% Stage-5 recall (disclosing CatBoost 0.9078 MAUC / 0.6555 MF1 edge) with 95.0\%/97.0\% Mondrian coverage; and (3) on UCI \#863, Track M2 exposes +14.69 pp Accuracy / +16.24 pp Macro-F1 naive row-CV inflation across 59.0\% repeated profiles, while under strict Track M1 Profile-Disjoint StratifiedGroupKFold(5) BW-NEPHRO-PRISM hits 0.8410 MAUC / 0.6698 MF1 / 68.34\% Acc / 0.6727 LL (+16.58 pp MF1 vs MEOWS $p = 4.52 \times 10^{-30}$, +1.66 pp vs Abl\_NoMaternalHemo $p = 0.0462$; disclosing CatBoost 0.6732 MF1 and XGBoost 0.8509 MAUC / 0.6672 LL edges) with 90.4\%/94.7\% 3-class Mondrian coverage (95.2\% High-Risk coverage at 95\%). Research prototype only; not a medical device.
+\end{abstract}
+\section{Three-Cohort Clinical Nephrology \& Maternal-Renal Benchmark Summary}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Model / Ablation Arm & C1 CKD LL & C1 AUC & C2 5-Stg LL & C2 MAUC & C3 Mat MF1 & C3 Acc & C3 LL \\
+\midrule
+\textbf{BW-NEPHRO-PRISM} & \textbf{0.0210} & 0.9997 & \textbf{0.7794} & 0.9010 & 0.6698 & 68.34\% & 0.6727 \\
+Abl\_NoNeural & 0.0218 & 0.9997 & 0.7801 & 0.9004 & 0.6683 & 68.15\% & 0.6721 \\
+Abl\_EqualAvg & 0.0310 & \textbf{0.9998} & 0.8043 & 0.8949 & 0.6653 & 67.85\% & 0.6852 \\
+F2\_CatBoost & 0.0265 & 0.9996 & 0.7947 & \textbf{0.9078} & \textbf{0.6732} & \textbf{68.44\%} & 0.6682 \\
+F3\_XGBoost & 0.0450 & 0.9995 & 0.8308 & 0.8894 & 0.6583 & 67.46\% & \textbf{0.6672} \\
+F1\_LightGBM & 0.0334 & \textbf{0.9998} & 0.8431 & 0.8872 & 0.6596 & 67.16\% & 0.7707 \\
+B0\_LogReg\_L2 & 0.0471 & 0.9995 & 0.8727 & 0.8780 & 0.6337 & 64.69\% & 0.7485 \\
+Abl\_NoDomainPhys & 0.0403 & 0.9995 & 0.8476 & 0.8851 & 0.6532 & 66.57\% & 0.7460 \\
+Renal-ResMLP (GPU) & 0.0710 & 0.9994 & 2.0882 & 0.8455 & 0.6337 & 64.79\% & 1.2216 \\
+Clinical\_MEOWS & n/a & n/a & n/a & n/a & 0.5040 & 56.31\% & 0.8817 \\
+\bottomrule
+\end{tabular}
+\caption{Strict zero-leakage performance across all 1,614 official UCI nephrology and maternal-renal records (0.000e+00 replay drift).}
+\end{table}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig1_bw_nephrology_ckd_prism_dashboard.png}
+\caption{BW-NEPHROLOGY-CKD-PRISM four-panel dashboard covering Maternal Profile-Disjoint Triage + Duplicate-Profile Leak Audit, 5-Stage KDIGO Severity without eGFR, UCI \#336 Missingness-Shortcut Audit, and Multi-Class Mondrian Conformal Coverage.}
+\end{figure}
+\end{document}

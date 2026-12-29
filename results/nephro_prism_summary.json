@@ -1,0 +1,851 @@
+{
+  "benchmark_id": "nephrology-ckd-uci",
+  "device": "cuda",
+  "runtime_sec": 349.42,
+  "total_clinical_records": 1614,
+  "data_manifest": {
+    "uci_336_ckd.csv": {
+      "source_url": "https://archive.ics.uci.edu/static/public/336/data.csv",
+      "bytes": 45092,
+      "sha256": "0eeea8d17f5ad8792d854999d6ddf1602ec4e116616f6ccdfdaef0ba8109e694"
+    },
+    "uci_857_ckd_risk.csv": {
+      "source_url": "https://archive.ics.uci.edu/static/public/857/data.csv",
+      "bytes": 34052,
+      "sha256": "ce498047f42389b133f257e57d54daec83fde51b90e533b3043f74642035b046"
+    },
+    "uci_863_maternal_risk.csv": {
+      "source_url": "https://archive.ics.uci.edu/static/public/863/data.csv",
+      "bytes": 30290,
+      "sha256": "a1f7025719f84715096e0d1f95ae2e56b57809b9b15449e1836c96a7d976ae9b"
+    }
+  },
+  "cohort1_uci336_ckd_400": {
+    "n_patients": 400,
+    "n_ckd": 250,
+    "n_features": 38,
+    "mean_simplex_weights": {
+      "B0_LogReg_L2": 0.230717288551446,
+      "F1_LightGBM": 0.21665990491079984,
+      "F2_CatBoost": 0.24446250480314963,
+      "F3_XGBoost": 0.1936447527175431,
+      "F4_Renal_ResMLP": 0.11451554901706144
+    },
+    "track_n1_assay_only_metrics": {
+      "B0_LogReg_L2": {
+        "auroc": 0.9994666666666666,
+        "auprc": 0.9996823980957026,
+        "balanced_accuracy": 0.9853333333333334,
+        "accuracy": 0.985,
+        "f1": 0.9879518072289156,
+        "brier": 0.011151802442108859,
+        "logloss": 0.04707863109699288,
+        "ece": 0.02451973338600663
+      },
+      "F1_LightGBM": {
+        "auroc": 0.99976,
+        "auprc": 0.9998580567107139,
+        "balanced_accuracy": 0.9913333333333334,
+        "accuracy": 0.9925,
+        "f1": 0.9940119760479041,
+        "brier": 0.006686237017386343,
+        "logloss": 0.033397210660911926,
+        "ece": 0.018040809289760092
+      },
+      "F2_CatBoost": {
+        "auroc": 0.9996266666666667,
+        "auprc": 0.9997878787878788,
+        "balanced_accuracy": 0.998,
+        "accuracy": 0.9975,
+        "f1": 0.9979959919839679,
+        "brier": 0.005275670016649475,
+        "logloss": 0.026547812513375922,
+        "ece": 0.012139814470576597
+      },
+      "F3_XGBoost": {
+        "auroc": 0.9995200000000001,
+        "auprc": 0.9997148631013457,
+        "balanced_accuracy": 0.9826666666666667,
+        "accuracy": 0.985,
+        "f1": 0.9880478087649402,
+        "brier": 0.009896543895015899,
+        "logloss": 0.04498215871735004,
+        "ece": 0.023345704907551383
+      },
+      "F4_Renal_ResMLP": {
+        "auroc": 0.9993866666666666,
+        "auprc": 0.9996426536835296,
+        "balanced_accuracy": 0.9873333333333334,
+        "accuracy": 0.9875,
+        "f1": 0.9899799599198397,
+        "brier": 0.011635644446392828,
+        "logloss": 0.0710375922201711,
+        "ece": 0.012454110930993936
+      },
+      "Abl_NoRenalIndices": {
+        "auroc": 0.9994666666666667,
+        "auprc": 0.9996851215538591,
+        "balanced_accuracy": 0.984,
+        "accuracy": 0.985,
+        "f1": 0.988,
+        "brier": 0.009051565165931412,
+        "logloss": 0.04034948809438323,
+        "ece": 0.018392356812088347
+      },
+      "Abl_NoNeural": {
+        "auroc": 0.9997066666666666,
+        "auprc": 0.9998280322252597,
+        "balanced_accuracy": 0.9913333333333334,
+        "accuracy": 0.9925,
+        "f1": 0.9940119760479041,
+        "brier": 0.006012920367238566,
+        "logloss": 0.021832781904522057,
+        "ece": 0.006386574448678128
+      },
+      "Abl_EqualAvg": {
+        "auroc": 0.9997866666666667,
+        "auprc": 0.9998726202527457,
+        "balanced_accuracy": 0.9946666666666666,
+        "accuracy": 0.995,
+        "f1": 0.996,
+        "brier": 0.006411165889047241,
+        "logloss": 0.031048815459357962,
+        "ece": 0.022200606080902005
+      },
+      "BW_NEPHRO_PRISM": {
+        "auroc": 0.9997333333333334,
+        "auprc": 0.9998415734780102,
+        "balanced_accuracy": 0.9893333333333334,
+        "accuracy": 0.99,
+        "f1": 0.992,
+        "brier": 0.006805549066872771,
+        "logloss": 0.020978239209853228,
+        "ece": 0.011301025610041277
+      }
+    },
+    "paired_wilcoxon_nll_vs_prism": {
+      "B0_LogReg_L2": {
+        "n": 400,
+        "mean_nll_gain": 0.026100391887139657,
+        "wins": 277,
+        "losses": 123,
+        "p_two_sided": 2.3240054065479553e-37
+      },
+      "F1_LightGBM": {
+        "n": 400,
+        "mean_nll_gain": 0.0124189714510587,
+        "wins": 391,
+        "losses": 9,
+        "p_two_sided": 1.444685029432478e-57
+      },
+      "F2_CatBoost": {
+        "n": 400,
+        "mean_nll_gain": 0.005569573303522698,
+        "wins": 381,
+        "losses": 19,
+        "p_two_sided": 3.629516746089308e-57
+      },
+      "F3_XGBoost": {
+        "n": 400,
+        "mean_nll_gain": 0.024003919507496824,
+        "wins": 396,
+        "losses": 4,
+        "p_two_sided": 1.0645829591228918e-62
+      },
+      "F4_Renal_ResMLP": {
+        "n": 400,
+        "mean_nll_gain": 0.050059353010317886,
+        "wins": 71,
+        "losses": 329,
+        "p_two_sided": 2.4884504431938345e-50
+      },
+      "Abl_NoRenalIndices": {
+        "n": 400,
+        "mean_nll_gain": 0.01937124888453001,
+        "wins": 393,
+        "losses": 7,
+        "p_two_sided": 1.7108638334871207e-61
+      },
+      "Abl_NoNeural": {
+        "n": 400,
+        "mean_nll_gain": 0.0008545426946688303,
+        "wins": 73,
+        "losses": 327,
+        "p_two_sided": 7.463153622565315e-13
+      },
+      "Abl_EqualAvg": {
+        "n": 400,
+        "mean_nll_gain": 0.010070576249504738,
+        "wins": 394,
+        "losses": 6,
+        "p_two_sided": 7.803972752049262e-60
+      }
+    },
+    "mondrian_conformal_ckd": {
+      "alpha_0.10": {
+        "alpha": 0.1,
+        "target_coverage": 0.9,
+        "cov_neg": 0.9866666666666667,
+        "cov_pos": 0.992,
+        "cov_overall": 0.99,
+        "rate_auto_low": 0.375,
+        "rate_auto_high": 0.625,
+        "rate_refer": 0.0,
+        "rate_empty_raw": 0.09,
+        "rate_empty": 0.0,
+        "auto_low_miss_rate": 0.013333333333333334,
+        "auto_high_ppv": 0.992
+      },
+      "alpha_0.05": {
+        "alpha": 0.05,
+        "target_coverage": 0.95,
+        "cov_neg": 0.9866666666666667,
+        "cov_pos": 0.992,
+        "cov_overall": 0.99,
+        "rate_auto_low": 0.375,
+        "rate_auto_high": 0.625,
+        "rate_refer": 0.0,
+        "rate_empty_raw": 0.0425,
+        "rate_empty": 0.0,
+        "auto_low_miss_rate": 0.013333333333333334,
+        "auto_high_ppv": 0.992
+      }
+    },
+    "track_n2_missingness_shortcut_audit": {
+      "ckd_mean_missing_cols": 3.632,
+      "notckd_mean_missing_cols": 0.6933333333333334,
+      "missingness_ratio_ckd_vs_notckd": 5.2384615384615385,
+      "missingness_flags_only_metrics": {
+        "auroc": 0.8694533333333334,
+        "auprc": 0.9306050527461638,
+        "balanced_accuracy": 0.8313333333333333,
+        "accuracy": 0.8275,
+        "f1": 0.8553459119496856,
+        "brier": 0.127591183424903,
+        "logloss": 0.38778106971781817,
+        "ece": 0.03456958215219996
+      },
+      "native_missing_lgb_metrics": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "balanced_accuracy": 1.0,
+        "accuracy": 1.0,
+        "f1": 1.0,
+        "brier": 0.002647127078886785,
+        "logloss": 0.02314534949929784,
+        "ece": 0.021523316413419456
+      }
+    }
+  },
+  "cohort2_uci857_ckd_risk_200": {
+    "n_patients": 200,
+    "n_ckd": 128,
+    "stage_counts": {
+      "s1": 54,
+      "s2": 35,
+      "s3": 31,
+      "s4": 45,
+      "s5": 35
+    },
+    "n_features": 30,
+    "track_k1_binary_ckd": {
+      "mean_simplex_weights": {
+        "B0_LogReg_L2": 0.20561886987556316,
+        "F1_LightGBM": 0.20258848767767285,
+        "F2_CatBoost": 0.29112934180545147,
+        "F3_XGBoost": 0.15492222739316613,
+        "F4_Renal_ResMLP": 0.14574107324814636
+      },
+      "metrics": {
+        "B0_LogReg_L2": {
+          "auroc": 0.9975043402777778,
+          "auprc": 0.9986069106417989,
+          "balanced_accuracy": 0.9813368055555556,
+          "accuracy": 0.98,
+          "f1": 0.984251968503937,
+          "brier": 0.020928142674825505,
+          "logloss": 0.07735678098022346,
+          "ece": 0.03841451318254864
+        },
+        "F1_LightGBM": {
+          "auroc": 0.9983723958333333,
+          "auprc": 0.99908302460448,
+          "balanced_accuracy": 0.9674479166666667,
+          "accuracy": 0.97,
+          "f1": 0.9765625,
+          "brier": 0.015388469458963095,
+          "logloss": 0.06319783239383303,
+          "ece": 0.036400688619283236
+        },
+        "F2_CatBoost": {
+          "auroc": 0.9988064236111112,
+          "auprc": 0.9993233868612997,
+          "balanced_accuracy": 0.9782986111111112,
+          "accuracy": 0.98,
+          "f1": 0.984375,
+          "brier": 0.01209961160379641,
+          "logloss": 0.0408711272419209,
+          "ece": 0.020100584641777455
+        },
+        "F3_XGBoost": {
+          "auroc": 0.9965277777777777,
+          "auprc": 0.9980210311144786,
+          "balanced_accuracy": 0.9713541666666667,
+          "accuracy": 0.975,
+          "f1": 0.980544747081712,
+          "brier": 0.02109957283095631,
+          "logloss": 0.08625098693041103,
+          "ece": 0.053220776841044454
+        },
+        "F4_Renal_ResMLP": {
+          "auroc": 0.9978298611111112,
+          "auprc": 0.998821903152127,
+          "balanced_accuracy": 0.9774305555555556,
+          "accuracy": 0.975,
+          "f1": 0.9802371541501976,
+          "brier": 0.023976788585485492,
+          "logloss": 0.14727392069604592,
+          "ece": 0.0253907185418575
+        },
+        "Abl_NoRenalIndices": {
+          "auroc": 0.998046875,
+          "auprc": 0.9988967401080372,
+          "balanced_accuracy": 0.9713541666666667,
+          "accuracy": 0.975,
+          "f1": 0.980544747081712,
+          "brier": 0.0185931194314593,
+          "logloss": 0.0751410239263698,
+          "ece": 0.03142277385147588
+        },
+        "Abl_NoNeural": {
+          "auroc": 0.9990234375,
+          "auprc": 0.9994421956421057,
+          "balanced_accuracy": 0.9822048611111112,
+          "accuracy": 0.985,
+          "f1": 0.9883268482490273,
+          "brier": 0.010624862115309169,
+          "logloss": 0.03651818684944164,
+          "ece": 0.009756062890157822
+        },
+        "Abl_EqualAvg": {
+          "auroc": 0.9990234375,
+          "auprc": 0.9994475126213034,
+          "balanced_accuracy": 0.9822048611111112,
+          "accuracy": 0.985,
+          "f1": 0.9883268482490273,
+          "brier": 0.013295020688189607,
+          "logloss": 0.056382505939953004,
+          "ece": 0.03682815793214358
+        },
+        "BW_NEPHRO_PRISM": {
+          "auroc": 0.9989149305555556,
+          "auprc": 0.9993874237465457,
+          "balanced_accuracy": 0.9813368055555556,
+          "accuracy": 0.98,
+          "f1": 0.984251968503937,
+          "brier": 0.015494108868667186,
+          "logloss": 0.04829102860316434,
+          "ece": 0.015129244506224345
+        }
+      },
+      "mondrian_conformal": {
+        "alpha_0.10": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "cov_neg": 0.9861111111111112,
+          "cov_pos": 0.9765625,
+          "cov_overall": 0.98,
+          "rate_auto_low": 0.37,
+          "rate_auto_high": 0.63,
+          "rate_refer": 0.0,
+          "rate_empty_raw": 0.08,
+          "rate_empty": 0.0,
+          "auto_low_miss_rate": 0.04054054054054054,
+          "auto_high_ppv": 0.9920634920634921
+        },
+        "alpha_0.05": {
+          "alpha": 0.05,
+          "target_coverage": 0.95,
+          "cov_neg": 0.9861111111111112,
+          "cov_pos": 0.96875,
+          "cov_overall": 0.975,
+          "rate_auto_low": 0.375,
+          "rate_auto_high": 0.61,
+          "rate_refer": 0.015,
+          "rate_empty_raw": 0.0,
+          "rate_empty": 0.0,
+          "auto_low_miss_rate": 0.05333333333333334,
+          "auto_high_ppv": 0.9918032786885246
+        }
+      }
+    },
+    "track_k2_5stage_kdigo": {
+      "mean_simplex_weights": {
+        "B0_LogReg_L2": 0.2039431160299836,
+        "F1_LightGBM": 0.1777683519264318,
+        "F2_CatBoost": 0.5011631153204466,
+        "F3_XGBoost": 0.108747018067721,
+        "F4_Renal_ResMLP": 0.008378398655416959
+      },
+      "metrics": {
+        "B0_LogReg_L2": {
+          "macro_auroc": 0.8780026725423917,
+          "macro_f1": 0.5804235930996494,
+          "accuracy": 0.595,
+          "logloss": 0.8726954810618207,
+          "brier_mc": 0.5206016270059212,
+          "rec_c0": 0.7407407407407407,
+          "rec_c1": 0.34285714285714286,
+          "rec_c2": 0.41935483870967744,
+          "rec_c3": 0.5111111111111111,
+          "rec_c4": 0.8857142857142857
+        },
+        "F1_LightGBM": {
+          "macro_auroc": 0.8871571438458146,
+          "macro_f1": 0.6177595733002003,
+          "accuracy": 0.64,
+          "logloss": 0.8431222694885459,
+          "brier_mc": 0.48892285014879844,
+          "rec_c0": 0.7962962962962963,
+          "rec_c1": 0.42857142857142855,
+          "rec_c2": 0.3548387096774194,
+          "rec_c3": 0.5777777777777777,
+          "rec_c4": 0.9428571428571428
+        },
+        "F2_CatBoost": {
+          "macro_auroc": 0.9078035672324397,
+          "macro_f1": 0.655458089668616,
+          "accuracy": 0.685,
+          "logloss": 0.7947091155572791,
+          "brier_mc": 0.44761828524000263,
+          "rec_c0": 0.8333333333333334,
+          "rec_c1": 0.34285714285714286,
+          "rec_c2": 0.45161290322580644,
+          "rec_c3": 0.6888888888888889,
+          "rec_c4": 1.0
+        },
+        "F3_XGBoost": {
+          "macro_auroc": 0.8894475817605768,
+          "macro_f1": 0.6079801564367177,
+          "accuracy": 0.635,
+          "logloss": 0.830827007880909,
+          "brier_mc": 0.4805437461024597,
+          "rec_c0": 0.7777777777777778,
+          "rec_c1": 0.37142857142857144,
+          "rec_c2": 0.3548387096774194,
+          "rec_c3": 0.6222222222222222,
+          "rec_c4": 0.9428571428571428
+        },
+        "F4_Renal_ResMLP": {
+          "macro_auroc": 0.8455414261093583,
+          "macro_f1": 0.5874779432037496,
+          "accuracy": 0.6,
+          "logloss": 2.088150189513943,
+          "brier_mc": 0.7165478465911472,
+          "rec_c0": 0.7222222222222222,
+          "rec_c1": 0.42857142857142855,
+          "rec_c2": 0.45161290322580644,
+          "rec_c3": 0.5333333333333333,
+          "rec_c4": 0.8
+        },
+        "Abl_NoRenalIndices": {
+          "macro_auroc": 0.8850562244143262,
+          "macro_f1": 0.6146410670065792,
+          "accuracy": 0.64,
+          "logloss": 0.8476069466004251,
+          "brier_mc": 0.48968467993023823,
+          "rec_c0": 0.7962962962962963,
+          "rec_c1": 0.4,
+          "rec_c2": 0.3548387096774194,
+          "rec_c3": 0.5777777777777777,
+          "rec_c4": 0.9714285714285714
+        },
+        "Abl_NoNeural": {
+          "macro_auroc": 0.900408364471929,
+          "macro_f1": 0.6426590696204029,
+          "accuracy": 0.67,
+          "logloss": 0.7801401056132111,
+          "brier_mc": 0.46323645874269914,
+          "rec_c0": 0.8333333333333334,
+          "rec_c1": 0.34285714285714286,
+          "rec_c2": 0.45161290322580644,
+          "rec_c3": 0.6444444444444445,
+          "rec_c4": 0.9714285714285714
+        },
+        "Abl_EqualAvg": {
+          "macro_auroc": 0.8948820610759494,
+          "macro_f1": 0.6441748916457416,
+          "accuracy": 0.665,
+          "logloss": 0.8042531485897818,
+          "brier_mc": 0.46960643012910325,
+          "rec_c0": 0.8148148148148148,
+          "rec_c1": 0.42857142857142855,
+          "rec_c2": 0.45161290322580644,
+          "rec_c3": 0.6222222222222222,
+          "rec_c4": 0.9142857142857143
+        },
+        "BW_NEPHRO_PRISM": {
+          "macro_auroc": 0.900997031780539,
+          "macro_f1": 0.6417123785684486,
+          "accuracy": 0.67,
+          "logloss": 0.7793753697691445,
+          "brier_mc": 0.46216256899726843,
+          "rec_c0": 0.8333333333333334,
+          "rec_c1": 0.34285714285714286,
+          "rec_c2": 0.45161290322580644,
+          "rec_c3": 0.6444444444444445,
+          "rec_c4": 0.9714285714285714
+        }
+      },
+      "paired_wilcoxon_nll_vs_prism": {
+        "B0_LogReg_L2": {
+          "n": 200,
+          "mean_nll_gain": 0.09331989189573989,
+          "wins": 116,
+          "losses": 84,
+          "p_two_sided": 0.0009157679661590758
+        },
+        "F1_LightGBM": {
+          "n": 200,
+          "mean_nll_gain": 0.06374689971940138,
+          "wins": 115,
+          "losses": 85,
+          "p_two_sided": 0.010729854365310614
+        },
+        "F2_CatBoost": {
+          "n": 200,
+          "mean_nll_gain": 0.015333745788134557,
+          "wins": 135,
+          "losses": 65,
+          "p_two_sided": 0.00036849388658862604
+        },
+        "F3_XGBoost": {
+          "n": 200,
+          "mean_nll_gain": 0.051451636412101216,
+          "wins": 130,
+          "losses": 70,
+          "p_two_sided": 0.0003617015508460668
+        },
+        "F4_Renal_ResMLP": {
+          "n": 200,
+          "mean_nll_gain": 1.3087748286156773,
+          "wins": 85,
+          "losses": 115,
+          "p_two_sided": 0.0031990829271711617
+        },
+        "Abl_NoRenalIndices": {
+          "n": 200,
+          "mean_nll_gain": 0.06823157683128073,
+          "wins": 112,
+          "losses": 88,
+          "p_two_sided": 0.055563062871065994
+        },
+        "Abl_NoNeural": {
+          "n": 200,
+          "mean_nll_gain": 0.0007647358440666022,
+          "wins": 100,
+          "losses": 100,
+          "p_two_sided": 0.9756649003033631
+        },
+        "Abl_EqualAvg": {
+          "n": 200,
+          "mean_nll_gain": 0.024877736375448344,
+          "wins": 127,
+          "losses": 73,
+          "p_two_sided": 0.002885726398719825
+        }
+      },
+      "mondrian_conformal_5stage": {
+        "alpha_0.10": {
+          "alpha": 0.1,
+          "target_coverage": 0.9,
+          "cov_overall": 0.95,
+          "singleton_rate": 0.135,
+          "singleton_accuracy": 0.7777777777777778,
+          "mean_set_size": 2.225,
+          "rate_empty_raw": 0.0,
+          "rate_empty": 0.0,
+          "cov_c0": 0.9444444444444444,
+          "cov_c1": 0.9714285714285714,
+          "cov_c2": 0.9354838709677419,
+          "cov_c3": 0.9333333333333333,
+          "cov_c4": 0.9714285714285714
+        },
+        "alpha_0.05": {
+          "alpha": 0.05,
+          "target_coverage": 0.95,
+          "cov_overall": 0.97,
+          "singleton_rate": 0.115,
+          "singleton_accuracy": 0.8260869565217391,
+          "mean_set_size": 2.31,
+          "rate_empty_raw": 0.0,
+          "rate_empty": 0.0,
+          "cov_c0": 0.9814814814814815,
+          "cov_c1": 0.9714285714285714,
+          "cov_c2": 0.9354838709677419,
+          "cov_c3": 0.9777777777777777,
+          "cov_c4": 0.9714285714285714
+        }
+      }
+    }
+  },
+  "cohort3_uci863_maternal_1014": {
+    "n_visits": 1014,
+    "n_unique_profiles": 416,
+    "class_counts": {
+      "low": 406,
+      "mid": 336,
+      "high": 272
+    },
+    "n_features": 24,
+    "hostile_test_corruption_drift": 0.0,
+    "mean_simplex_weights": {
+      "B0_LogReg_L2": 0.21227875974161647,
+      "F1_LightGBM": 0.07034053200310877,
+      "F2_CatBoost": 0.358026925663709,
+      "F3_XGBoost": 0.3564897485669092,
+      "F4_Renal_ResMLP": 0.002864034024656626
+    },
+    "track_m1_profile_disjoint_metrics": {
+      "B0_LogReg_L2": {
+        "macro_auroc": 0.7969765246609711,
+        "macro_f1": 0.633732969988806,
+        "accuracy": 0.6469428007889546,
+        "logloss": 0.7484752946038364,
+        "brier_mc": 0.4630641263615991,
+        "rec_c0": 0.8054187192118226,
+        "rec_c1": 0.35119047619047616,
+        "rec_c2": 0.7757352941176471
+      },
+      "F1_LightGBM": {
+        "macro_auroc": 0.8391102958228549,
+        "macro_f1": 0.6596483844311726,
+        "accuracy": 0.6715976331360947,
+        "logloss": 0.7706884926488752,
+        "brier_mc": 0.45819656868162845,
+        "rec_c0": 0.8078817733990148,
+        "rec_c1": 0.3898809523809524,
+        "rec_c2": 0.8161764705882353
+      },
+      "F2_CatBoost": {
+        "macro_auroc": 0.84751869192963,
+        "macro_f1": 0.6732122701159956,
+        "accuracy": 0.6844181459566075,
+        "logloss": 0.6681843841234463,
+        "brier_mc": 0.41266525288462813,
+        "rec_c0": 0.8177339901477833,
+        "rec_c1": 0.39285714285714285,
+        "rec_c2": 0.8455882352941176
+      },
+      "F3_XGBoost": {
+        "macro_auroc": 0.8508540336581202,
+        "macro_f1": 0.6582856342512996,
+        "accuracy": 0.6745562130177515,
+        "logloss": 0.6672080076190073,
+        "brier_mc": 0.4106577435164718,
+        "rec_c0": 0.8522167487684729,
+        "rec_c1": 0.36607142857142855,
+        "rec_c2": 0.7904411764705882
+      },
+      "F4_Renal_ResMLP": {
+        "macro_auroc": 0.8021554666431294,
+        "macro_f1": 0.6336883581827434,
+        "accuracy": 0.6479289940828402,
+        "logloss": 1.2215932621943202,
+        "brier_mc": 0.5564743892183316,
+        "rec_c0": 0.7980295566502463,
+        "rec_c1": 0.3273809523809524,
+        "rec_c2": 0.8198529411764706
+      },
+      "Clinical_MEOWS_Proxy": {
+        "macro_auroc": 0.7008269148282092,
+        "macro_f1": 0.5039554721206732,
+        "accuracy": 0.5631163708086785,
+        "logloss": 0.8817408254683564,
+        "brier_mc": 0.5422623642694602,
+        "rec_c0": 0.8645320197044335,
+        "rec_c1": 0.1130952380952381,
+        "rec_c2": 0.6691176470588235
+      },
+      "Abl_NoMaternalHemo": {
+        "macro_auroc": 0.8384100884369512,
+        "macro_f1": 0.6531539686613126,
+        "accuracy": 0.665680473372781,
+        "logloss": 0.7460024267073548,
+        "brier_mc": 0.4529315967016827,
+        "rec_c0": 0.8251231527093597,
+        "rec_c1": 0.36904761904761907,
+        "rec_c2": 0.7941176470588235
+      },
+      "Abl_NoNeural": {
+        "macro_auroc": 0.8412721826043298,
+        "macro_f1": 0.6682889014144892,
+        "accuracy": 0.6814595660749507,
+        "logloss": 0.6721387468225012,
+        "brier_mc": 0.4137764169209973,
+        "rec_c0": 0.8275862068965517,
+        "rec_c1": 0.38095238095238093,
+        "rec_c2": 0.8345588235294118
+      },
+      "Abl_EqualAvg": {
+        "macro_auroc": 0.8372426452317248,
+        "macro_f1": 0.665327761528245,
+        "accuracy": 0.6785009861932939,
+        "logloss": 0.6851987020161451,
+        "brier_mc": 0.4250796574356519,
+        "rec_c0": 0.8226600985221675,
+        "rec_c1": 0.36607142857142855,
+        "rec_c2": 0.8492647058823529
+      },
+      "BW_NEPHRO_PRISM": {
+        "macro_auroc": 0.8409521767833844,
+        "macro_f1": 0.669764825446865,
+        "accuracy": 0.6834319526627219,
+        "logloss": 0.6727200968307041,
+        "brier_mc": 0.4142831166557001,
+        "rec_c0": 0.8325123152709359,
+        "rec_c1": 0.38095238095238093,
+        "rec_c2": 0.8345588235294118
+      }
+    },
+    "paired_wilcoxon_nll_vs_prism": {
+      "B0_LogReg_L2": {
+        "n": 1014,
+        "mean_nll_gain": 0.07575519102328168,
+        "wins": 615,
+        "losses": 399,
+        "p_two_sided": 4.4555573861134685e-14
+      },
+      "F1_LightGBM": {
+        "n": 1014,
+        "mean_nll_gain": 0.09796839581817096,
+        "wins": 327,
+        "losses": 687,
+        "p_two_sided": 0.008742496519916819
+      },
+      "F2_CatBoost": {
+        "n": 1014,
+        "mean_nll_gain": -0.004535712707257892,
+        "wins": 456,
+        "losses": 558,
+        "p_two_sided": 0.0025918831842676507
+      },
+      "F3_XGBoost": {
+        "n": 1014,
+        "mean_nll_gain": -0.005512091970073651,
+        "wins": 316,
+        "losses": 698,
+        "p_two_sided": 6.7333250251249e-16
+      },
+      "F4_Renal_ResMLP": {
+        "n": 1014,
+        "mean_nll_gain": 0.5488731637570345,
+        "wins": 400,
+        "losses": 614,
+        "p_two_sided": 0.05457597857340146
+      },
+      "Clinical_MEOWS_Proxy": {
+        "n": 1014,
+        "mean_nll_gain": 0.20902072863765228,
+        "wins": 718,
+        "losses": 296,
+        "p_two_sided": 4.5237350245714194e-30
+      },
+      "Abl_NoMaternalHemo": {
+        "n": 1014,
+        "mean_nll_gain": 0.07328232987665079,
+        "wins": 349,
+        "losses": 665,
+        "p_two_sided": 0.04620366619412173
+      },
+      "Abl_NoNeural": {
+        "n": 1014,
+        "mean_nll_gain": -0.0005813500082030165,
+        "wins": 503,
+        "losses": 511,
+        "p_two_sided": 0.44060134307773535
+      },
+      "Abl_EqualAvg": {
+        "n": 1014,
+        "mean_nll_gain": 0.012478602962478453,
+        "wins": 395,
+        "losses": 619,
+        "p_two_sided": 0.20157475381228473
+      }
+    },
+    "mondrian_conformal_3class": {
+      "alpha_0.10": {
+        "alpha": 0.1,
+        "target_coverage": 0.9,
+        "cov_overall": 0.9043392504930966,
+        "singleton_rate": 0.39349112426035504,
+        "singleton_accuracy": 0.8245614035087719,
+        "mean_set_size": 1.6222879684418146,
+        "rate_empty_raw": 0.0,
+        "rate_empty": 0.0,
+        "cov_c0": 0.9064039408866995,
+        "cov_c1": 0.8928571428571429,
+        "cov_c2": 0.9154411764705882
+      },
+      "alpha_0.05": {
+        "alpha": 0.05,
+        "target_coverage": 0.95,
+        "cov_overall": 0.9467455621301775,
+        "singleton_rate": 0.23471400394477318,
+        "singleton_accuracy": 0.8865546218487395,
+        "mean_set_size": 1.8717948717948718,
+        "rate_empty_raw": 0.0,
+        "rate_empty": 0.0,
+        "cov_c0": 0.9384236453201971,
+        "cov_c1": 0.9523809523809523,
+        "cov_c2": 0.9522058823529411
+      }
+    },
+    "track_m2_duplicate_profile_leakage_audit": {
+      "total_visits": 1014,
+      "unique_vital_profiles": 416,
+      "repeated_visit_pct": 58.97435897435898,
+      "naive_row_cv_lgb": {
+        "macro_auroc": 0.9357389019647266,
+        "macro_f1": 0.8220416869397931,
+        "accuracy": 0.8185404339250493,
+        "logloss": 0.4547547854234009,
+        "brier_mc": 0.2680934191478637,
+        "rec_c0": 0.8275862068965517,
+        "rec_c1": 0.7648809523809523,
+        "rec_c2": 0.8713235294117647
+      },
+      "honest_profile_disjoint_lgb": {
+        "macro_auroc": 0.8391102958228549,
+        "macro_f1": 0.6596483844311726,
+        "accuracy": 0.6715976331360947,
+        "logloss": 0.7706884926488752,
+        "brier_mc": 0.45819656868162845,
+        "rec_c0": 0.8078817733990148,
+        "rec_c1": 0.3898809523809524,
+        "rec_c2": 0.8161764705882353
+      },
+      "acc_inflation_pp": 14.69428007889546,
+      "macro_f1_inflation_pp": 16.23933025086205,
+      "macro_auroc_inflation_pp": 9.662860614187174
+    },
+    "null_shuffled_5seed": {
+      "per_seed_macro_auroc": {
+        "seed_100": 0.47160382081133134,
+        "seed_101": 0.509077923127017,
+        "seed_102": 0.5190044342432394,
+        "seed_103": 0.5065604426674449,
+        "seed_104": 0.48832469700761383
+      },
+      "mean_macro_auroc": 0.4989142635713293,
+      "std_macro_auroc": 0.016872333518009656
+    }
+  },
+  "artifacts": {
+    "replay_npz": {
+      "path": "results/nephro_prism_replay.npz",
+      "bytes": 220564,
+      "sha256": "7cde93169e6dadc3f2035591c846c1fcdfae80fafad68cc37512f263788dbfc0"
+    }
+  }
+}
